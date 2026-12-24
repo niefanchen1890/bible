@@ -1,7 +1,7 @@
 {
-  "total_files": 25,
-  "passed": 13,
-  "warnings": 12,
+  "total_files": 30,
+  "passed": 16,
+  "warnings": 14,
   "errors": 0,
   "chapters": {
     "genesis-1": {
@@ -169,6 +169,28 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-24": {
+      "book_zh": "創世記",
+      "chapter": 24,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-25": {
+      "book_zh": "創世記",
+      "chapter": 25,
+      "verses": 12,
+      "notes": 12,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 22 節第 1 條（異文）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：רצץ",
+        "第 25 節第 1 條（文法）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：שֵׂעִיר",
+        "第 34 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：βέβηλος"
+      ]
+    },
     "genesis-3": {
       "book_zh": "創世記",
       "chapter": 3,
@@ -259,6 +281,35 @@
       "status": "passed",
       "errors": [],
       "warnings": []
+    },
+    "matthew-1": {
+      "book_zh": "馬太福音",
+      "chapter": 1,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-2": {
+      "book_zh": "馬太福音",
+      "chapter": 2,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-3": {
+      "book_zh": "馬太福音",
+      "chapter": 3,
+      "verses": 8,
+      "notes": 8,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 17 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：υἱόν"
+      ]
     },
     "psalm-23": {
       "book_zh": "詩篇",
