@@ -1,6 +1,6 @@
 {
-  "total_files": 60,
-  "passed": 41,
+  "total_files": 65,
+  "passed": 46,
   "warnings": 19,
   "errors": 0,
   "chapters": {
@@ -376,6 +376,33 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-43": {
+      "book_zh": "創世記",
+      "chapter": 43,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-44": {
+      "book_zh": "創世記",
+      "chapter": 44,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-45": {
+      "book_zh": "創世記",
+      "chapter": 45,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-5": {
       "book_zh": "創世記",
       "chapter": 5,
@@ -509,6 +536,24 @@
       "chapter": 16,
       "verses": 13,
       "notes": 13,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-17": {
+      "book_zh": "馬太福音",
+      "chapter": 17,
+      "verses": 12,
+      "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-18": {
+      "book_zh": "馬太福音",
+      "chapter": 18,
+      "verses": 14,
+      "notes": 14,
       "status": "passed",
       "errors": [],
       "warnings": []
