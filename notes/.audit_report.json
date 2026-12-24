@@ -1,7 +1,7 @@
 {
-  "total_files": 50,
-  "passed": 32,
-  "warnings": 18,
+  "total_files": 55,
+  "passed": 36,
+  "warnings": 19,
   "errors": 0,
   "chapters": {
     "genesis-1": {
@@ -309,6 +309,33 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-37": {
+      "book_zh": "創世記",
+      "chapter": 37,
+      "verses": 8,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-38": {
+      "book_zh": "創世記",
+      "chapter": 38,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-39": {
+      "book_zh": "創世記",
+      "chapter": 39,
+      "verses": 7,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-4": {
       "book_zh": "創世記",
       "chapter": 4,
@@ -420,6 +447,26 @@
       "status": "passed",
       "errors": [],
       "warnings": []
+    },
+    "matthew-13": {
+      "book_zh": "馬太福音",
+      "chapter": 13,
+      "verses": 12,
+      "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-14": {
+      "book_zh": "馬太福音",
+      "chapter": 14,
+      "verses": 14,
+      "notes": 14,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 20 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：σπυρίς"
+      ]
     },
     "matthew-2": {
       "book_zh": "馬太福音",
