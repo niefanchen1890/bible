@@ -1,7 +1,7 @@
 {
-  "total_files": 13,
-  "passed": 4,
-  "warnings": 9,
+  "total_files": 18,
+  "passed": 6,
+  "warnings": 12,
   "errors": 0,
   "chapters": {
     "genesis-1": {
@@ -37,6 +37,57 @@
       "chapter": 11,
       "verses": 12,
       "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-12": {
+      "book_zh": "創世記",
+      "chapter": 12,
+      "verses": 9,
+      "notes": 10,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 10 節第 1 條（別譯）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：παρῴκησεν"
+      ]
+    },
+    "genesis-13": {
+      "book_zh": "創世記",
+      "chapter": 13,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-14": {
+      "book_zh": "創世記",
+      "chapter": 14,
+      "verses": 10,
+      "notes": 10,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 14 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：ΤΙΗ, ΙΗ, Ἰησοῦς"
+      ]
+    },
+    "genesis-15": {
+      "book_zh": "創世記",
+      "chapter": 15,
+      "verses": 10,
+      "notes": 10,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 11 節第 1 條（異文）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：נָשַׁב"
+      ]
+    },
+    "genesis-16": {
+      "book_zh": "創世記",
+      "chapter": 16,
+      "verses": 7,
+      "notes": 8,
       "status": "passed",
       "errors": [],
       "warnings": []
