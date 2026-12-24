@@ -88,7 +88,20 @@
     const fnId = btn.dataset.fnId || "";
     const fnText = btn.dataset.fn || "（原底本未附註文）";
     if (fpTitle) fpTitle.textContent = fnId ? `原註 [註${fnId}]` : "原註";
-    if (fpBody) fpBody.textContent = fnText;
+    if (fpBody) {
+      fpBody.textContent = "";
+      const parts = fnText.split(/(<u>.*?<\/u>)/g);
+      parts.forEach((part) => {
+        const m = part.match(/^<u>(.*)<\/u>$/);
+        if (m) {
+          const u = document.createElement("u");
+          u.textContent = m[1];
+          fpBody.appendChild(u);
+        } else if (part) {
+          fpBody.appendChild(document.createTextNode(part));
+        }
+      });
+    }
 
     fnPopover.classList.add("open");
     fnPopover.setAttribute("aria-hidden", "false");
