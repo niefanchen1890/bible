@@ -1,7 +1,7 @@
 {
-  "total_files": 30,
-  "passed": 16,
-  "warnings": 14,
+  "total_files": 35,
+  "passed": 20,
+  "warnings": 15,
   "errors": 0,
   "chapters": {
     "genesis-1": {
@@ -191,6 +191,35 @@
         "第 34 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：βέβηλος"
       ]
     },
+    "genesis-26": {
+      "book_zh": "創世記",
+      "chapter": 26,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-27": {
+      "book_zh": "創世記",
+      "chapter": 27,
+      "verses": 10,
+      "notes": 10,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 39 節第 1 條（別譯）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：מִן, מִן"
+      ]
+    },
+    "genesis-28": {
+      "book_zh": "創世記",
+      "chapter": 28,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-3": {
       "book_zh": "創世記",
       "chapter": 3,
@@ -310,6 +339,24 @@
       "warnings": [
         "第 17 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：υἱόν"
       ]
+    },
+    "matthew-4": {
+      "book_zh": "馬太福音",
+      "chapter": 4,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-5": {
+      "book_zh": "馬太福音",
+      "chapter": 5,
+      "verses": 15,
+      "notes": 15,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "psalm-23": {
       "book_zh": "詩篇",
