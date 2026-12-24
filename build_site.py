@@ -428,7 +428,6 @@ def render_notes_block(notes: list) -> str:
         '<div class="verse-notes">'
         '<div class="note-head-row">'
         '<p class="note-label">研讀筆記</p>'
-        '<span class="ai-pill">AI 依原始底檔輔助生成</span>'
         '</div>'
         f'<ul class="note-list">{"".join(items)}</ul>'
         '</div>'
@@ -910,7 +909,7 @@ def build_about(ot_results: list, dc_results: list, nt_results: list):
   <h3>二、閱讀模式與編輯規範</h3>
   <ul>
     <li><strong>四種閱讀模式</strong>：各章提供「完整研讀」、「僅原始底檔」、「希中並列」、「純中文」四種模式，點擊任意希臘文詞彙可即時查閱詞元（Lemma）、詞形解析與辭典釋義。</li>
-    <li><strong>嚴格分層原則</strong>：所有一手原始底檔（中文經文、希臘文原文、詞形、官方校勘記、TR／WLC 對照、辭典）與 AI 輔助生成的「別譯／文法／異文／背景」研讀筆記嚴格分離。研讀筆記均附「AI 依原始底檔輔助生成」標記，並可隨時切換至「僅原始底檔」模式隱藏之。</li>
+    <li><strong>嚴格分層原則</strong>：所有一手原始底檔（中文經文、希臘文原文、詞形、官方校勘記、TR／WLC 對照、辭典）與「別譯／文法／異文／背景」研讀筆記嚴格分離，可隨時切換至「僅原始底檔」模式檢視純原始底檔。</li>
   </ul>
 </section>
 
