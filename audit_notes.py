@@ -40,6 +40,32 @@ SIMPLIFIED_ONLY = set(
     "选爱忧欢气灵圣礼仪祷赞赐诅罚恶"
 )
 
+# High-confidence 1-to-many Simplified -> Traditional conversion errors
+S2T_ERROR_RX = re.compile("|".join([
+    r"(?:王|皇|太|母)後",
+    r"(?:以|之|然|隨|背|身|今|死|事|其|前|最|往|從|此)后",
+    r"后(?:來|裔|代|世|面|頭|邊|背|悔|生|人|日|半)",
+    r"(?:地|海|水|臉|顏|四|外|前|後|對|當)麵",
+    r"(?:無酵|細|白|大麥|小麥)面(?!前|對)",
+    r"(?:山|幽|深|溪|死蔭)穀",
+    r"(?:五|禾|麥|量)谷",
+    r"(?:殿|帳幕|火|水|野|雲|血|夢|睡|海|腹|城|屋|房|園|心|手|口|眼|耳|方舟|田|那|這|哪|夜|暗)里",
+    r"隻(?:是|有|管|得|能|見|留|剩|怕|須)",
+    r"(?:兩|那|這|幾)只(?:手|船|羊|牛|鳥|鴿|鴉|眼|耳|腳)",
+    r"(?:頭|白|黑|長|毛|剃|剪|披)發",
+    r"髮(?:命|聲|怒|光|生|出|現|誓|問|言|兵|熱|抖|顫)",
+    r"(?:有|其|剩|多|寬|豐|結|盈)余",
+    r"余(?:下|民|年|剩|生|數|孽|黨)",
+    r"複(?:活|興|仇|原|歸|回|返|蘇|位|起|得|見|燃)",
+    r"(?:報|答|恢|收|反|回)複",
+    r"重復",
+    r"升鬥",
+    r"雲雲|經雲|詩雲",
+    r"來曆|經曆",
+    r"(?:關|聯)系|系戀",
+    r"開辟",
+]))
+
 
 def strip_greek_diacritics(s: str) -> str:
     nfd = unicodedata.normalize("NFD", s.lower())
@@ -209,6 +235,11 @@ def audit_all():
                 if simp_hits:
                     errs.append(f"第 {vn} 節第 {idx} 條：疑混入簡體字 {''.join(simp_hits)}")
 
+                # Check 1-to-many S2T conversion errors in study note
+                s2t_hits = sorted(set(S2T_ERROR_RX.findall(text)))
+                if s2t_hits:
+                    errs.append(f"第 {vn} 節第 {idx} 條：疑繁簡轉換誤字 {'、'.join(s2t_hits)}")
+
                 # Check Greek tokens against verse/chapter (informational warning if cross-ref/etymology)
                 if verses_map:
                     gr_words = extract_greek_words(text)
@@ -232,6 +263,13 @@ def audit_all():
                                     missing_he.append(raw_hw)
                         if missing_he:
                             warns.append(f"第 {vn} 節第 {idx} 條（{tag}）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：{', '.join(missing_he[:5])}")
+
+        # Also audit the chapter's rendered Chinese Bible text for S2T conversion errors
+        for v_k, v_inf in verses_map.items():
+            zh_t = v_inf.get("zh", "")
+            zh_s2t = sorted(set(S2T_ERROR_RX.findall(zh_t)))
+            if zh_s2t:
+                errs.append(f"經文第 {v_k} 節：疑繁簡轉換誤字 {'、'.join(zh_s2t)}（請補入 lib_common.py _TRAD_POSTFIX）")
 
         if html_note_cnt >= 0 and html_note_cnt != total_notes:
             errs.append(f"HTML 編譯不同步：JSON 有 {total_notes} 條，但 dist/{stem}.html 僅渲染 {html_note_cnt} 條（請重跑 build_site.py）")
