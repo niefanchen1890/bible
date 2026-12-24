@@ -269,12 +269,15 @@ def audit_all():
                         if missing_he:
                             warns.append(f"第 {vn} 節第 {idx} 條（{tag}）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：{', '.join(missing_he[:5])}")
 
-        # Also audit the chapter's rendered Chinese Bible text for S2T conversion errors
+        # Also audit the chapter's rendered Chinese Bible text for S2T conversion errors & leaked footnote markers
         for v_k, v_inf in verses_map.items():
             zh_t = v_inf.get("zh", "")
             zh_s2t = sorted(set(S2T_ERROR_RX.findall(zh_t)))
             if zh_s2t:
                 errs.append(f"經文第 {v_k} 節：疑繁簡轉換誤字 {'、'.join(zh_s2t)}（請補入 lib_common.py _TRAD_POSTFIX）")
+            if "[^" in zh_t:
+                leaked = re.findall(r"\[\^[^\]]+\]:?", zh_t)
+                errs.append(f"經文第 {v_k} 節：殘留未轉換 Markdown 註腳標記 {'、'.join(leaked[:5])}（請檢查 lib_common.py parse_chinese_md）")
 
         if html_note_cnt >= 0 and html_note_cnt != total_notes:
             errs.append(f"HTML 編譯不同步：JSON 有 {total_notes} 條，但 dist/{stem}.html 僅渲染 {html_note_cnt} 條（請重跑 build_site.py）")

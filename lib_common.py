@@ -278,19 +278,50 @@ def parse_chinese_md(md_path: Path, is_psalm: bool = False) -> dict:
     # Convert any Simplified Chinese in source text to Traditional Chinese during processing
     raw = to_trad(raw)
 
-    # Extract footnotes [^n]: ...
+    # Extract footnotes [^id]: ... (both standalone lines AND inline-concatenated definitions)
     footnotes = []
     fn_map = {}
+    def_rx = re.compile(r'\[\^([^\]]+)\]:\s*(.*?)(?=\[\^[^\]]+\]:|\Z)', flags=re.S)
     body_lines = []
     for line in raw.splitlines():
-        m_fn = re.match(r'^\[\^(\d+)\]:\s*(.+)$', line.strip())
-        if m_fn:
-            fid = int(m_fn.group(1))
-            ftxt = m_fn.group(2).strip()
-            footnotes.append({'id': fid, 'text': ftxt})
-            fn_map[fid] = ftxt
+        st = line.strip()
+        # Standalone footnote line (may contain multiple [^id]: ... concatenated)
+        if re.match(r'^\[\^[^\]]+\]:', st):
+            for m_fn in def_rx.finditer(st):
+                fid = m_fn.group(1).strip()
+                ftxt = m_fn.group(2).strip()
+                if ftxt:
+                    fn_map[fid] = ftxt
+        elif ']:' in line and '[^' in line:
+            # Inline footnote definitions appended at the end of a verse line
+            m_first = re.search(r'\[\^[^\]]+\]:', line)
+            if m_first:
+                body_lines.append(line[:m_first.start()].rstrip())
+                tail = line[m_first.start():]
+                for m_fn in def_rx.finditer(tail):
+                    fid = m_fn.group(1).strip()
+                    ftxt = m_fn.group(2).strip()
+                    if ftxt:
+                        fn_map[fid] = ftxt
+            else:
+                body_lines.append(line)
         else:
             body_lines.append(line)
+
+    # Map footnote IDs to clean display numbers (keep pure digits, number alphanumeric sequentially)
+    fn_num_map = {}
+    next_fn_num = 1
+    for fid in fn_map:
+        if fid.isdigit():
+            fn_num_map[fid] = int(fid)
+            if int(fid) >= next_fn_num:
+                next_fn_num = int(fid) + 1
+    for fid, ftxt in fn_map.items():
+        if fid not in fn_num_map:
+            fn_num_map[fid] = next_fn_num
+            next_fn_num += 1
+        footnotes.append({'id': fn_num_map[fid], 'text': ftxt})
+    footnotes.sort(key=lambda x: x['id'])
 
     body = '\n'.join(body_lines).strip()
 
@@ -388,12 +419,19 @@ def parse_chinese_md(md_path: Path, is_psalm: bool = False) -> dict:
                 vtxt = re.sub(r'<br\s*/?>\s*[＊*]\s*', '', vtxt)
                 vtxt = re.sub(r'[＊*]\s*', '', vtxt)
                 vtxt = re.sub(r'<br\s*/?>\s*', '', vtxt)
-            # Convert [^n] into hoverable <sup class="orig-fn">[註n]</sup>
+            # Convert [^id] into hoverable <sup class="orig-fn">[註N]</sup>
             def repl_fn(m):
-                fid = int(m.group(1))
-                ft = fn_map.get(fid, '').replace('"', '&quot;')
-                return f'<sup class="orig-fn" title="原註：{ft}">[註{fid}]</sup>'
-            vtxt = re.sub(r'\[\^(\d+)\]', repl_fn, vtxt)
+                raw_id = m.group(1).strip()
+                disp_id = fn_num_map.get(raw_id)
+                if disp_id is None:
+                    nonlocal next_fn_num
+                    disp_id = int(raw_id) if raw_id.isdigit() else next_fn_num
+                    if disp_id >= next_fn_num:
+                        next_fn_num = disp_id + 1
+                    fn_num_map[raw_id] = disp_id
+                ft = fn_map.get(raw_id, '').replace('"', '&quot;')
+                return f'<sup class="orig-fn" title="原註：{ft}">[註{disp_id}]</sup>'
+            vtxt = re.sub(r'\[\^([^\]]+)\]', repl_fn, vtxt)
             verses[vn] = vtxt.strip()
 
     return {
