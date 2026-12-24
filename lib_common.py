@@ -1,3 +1,4 @@
+import html
 #!/usr/bin/env python3
 """
 Shared parsing, decoding, and lexicon utilities for the Chinese–Greek Bible Site.
@@ -430,8 +431,8 @@ def parse_chinese_md(md_path: Path, is_psalm: bool = False) -> dict:
                     if disp_id >= next_fn_num:
                         next_fn_num = disp_id + 1
                     fn_num_map[raw_id] = disp_id
-                ft = fn_map.get(raw_id, '').replace('"', '&quot;')
-                return f'<sup class="orig-fn" title="原註：{ft}">[註{disp_id}]</sup>'
+                ft = html.escape(fn_map.get(raw_id, ''), quote=True)
+                return f'<button type="button" class="orig-fn" data-fn-id="{disp_id}" data-fn="{ft}" aria-label="查看原註 {disp_id}">[註{disp_id}]</button>'
             vtxt = re.sub(r'\[\^([^\]]+)\]', repl_fn, vtxt)
             verses[vn] = vtxt.strip()
 

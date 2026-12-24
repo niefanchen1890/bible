@@ -401,6 +401,13 @@ POPOVER_HTML = """
     <p id="mp-as-excerpt" class="as-excerpt"></p>
   </div>
 </div>
+<div id="fn-popover" class="fn-popover" role="dialog" aria-hidden="true" aria-label="施約瑟官話修訂本原註">
+  <div class="fn-pop-header">
+    <span id="fp-title" class="fn-pop-title">施約瑟官話修訂本原註</span>
+    <button id="fp-close" class="morph-close" type="button" aria-label="關閉">&times;</button>
+  </div>
+  <p id="fp-body" class="fn-pop-body"></p>
+</div>
 """
 
 
@@ -593,9 +600,6 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
 
         jump_links = "".join(f'<a href="#v{vn}">{vn}</a>' for vn in all_vnums)
         fn_html = ""
-        if footnotes:
-            fn_items = "".join(f'<li>{html.escape(fn["text"])}</li>' for fn in footnotes)
-            fn_html = f'<section class="orig-footnotes"><h3>原底本附註</h3><ol>{fn_items}</ol></section>'
 
         incipit_line = f' · <em>{html.escape(latin_incipit)}</em>' if latin_incipit else ""
         ch_title = f"{book_zh} 第 {ch} {unit}" if total_ch > 1 else book_zh
@@ -827,9 +831,6 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
 
         jump_links = "".join(f'<a href="#v{vn}">{vn}</a>' for vn in all_vnums)
         fn_html = ""
-        if footnotes:
-            fn_items = "".join(f'<li>{html.escape(fn["text"])}</li>' for fn in footnotes)
-            fn_html = f'<section class="orig-footnotes"><h3>原底本附註</h3><ol>{fn_items}</ol></section>'
 
         ch_title = f"{book_zh} 第 {ch} 章" if total_ch > 1 else book_zh
         ch_nav = render_chapter_nav(book_id, book_zh, ch, total_ch, unit="章")
