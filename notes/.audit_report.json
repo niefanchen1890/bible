@@ -1,6 +1,6 @@
 {
-  "total_files": 18,
-  "passed": 6,
+  "total_files": 22,
+  "passed": 10,
   "warnings": 12,
   "errors": 0,
   "chapters": {
@@ -92,6 +92,33 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-17": {
+      "book_zh": "創世記",
+      "chapter": 17,
+      "verses": 10,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-18": {
+      "book_zh": "創世記",
+      "chapter": 18,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-19": {
+      "book_zh": "創世記",
+      "chapter": 19,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-2": {
       "book_zh": "創世記",
       "chapter": 2,
@@ -105,6 +132,15 @@
         "第 22 節第 1 條（別譯）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：בָּנָה",
         "第 25 節第 1 條（背景）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：עָרוּם"
       ]
+    },
+    "genesis-20": {
+      "book_zh": "創世記",
+      "chapter": 20,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "genesis-3": {
       "book_zh": "創世記",
