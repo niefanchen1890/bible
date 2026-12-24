@@ -2,32 +2,83 @@
 """
 Shared parsing, decoding, and lexicon utilities for the Chinese–Greek Bible Site.
 """
+import ctypes
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-# MorphGNT (NT) decoders
+# macOS CoreFoundation native Simplified -> Traditional Chinese converter
+_CF = ctypes.CDLL('/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation')
+_CF.CFStringCreateWithCString.restype = ctypes.c_void_p
+_CF.CFStringCreateWithCString.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_uint32]
+_CF.CFStringCreateMutableCopy.restype = ctypes.c_void_p
+_CF.CFStringCreateMutableCopy.argtypes = [ctypes.c_void_p, ctypes.c_long, ctypes.c_void_p]
+_CF.CFStringTransform.restype = ctypes.c_bool
+_CF.CFStringTransform.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_bool]
+_CF.CFStringGetLength.restype = ctypes.c_long
+_CF.CFStringGetLength.argtypes = [ctypes.c_void_p]
+_CF.CFStringGetMaximumSizeForEncoding.restype = ctypes.c_long
+_CF.CFStringGetMaximumSizeForEncoding.argtypes = [ctypes.c_long, ctypes.c_uint32]
+_CF.CFStringGetCString.restype = ctypes.c_bool
+_CF.CFStringGetCString.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long, ctypes.c_uint32]
+_CF.CFRelease.argtypes = [ctypes.c_void_p]
+
+_UTF8 = 0x08000100
+_S2T_TRANSFORM = _CF.CFStringCreateWithCString(None, b'Simplified-Traditional', _UTF8)
+
+_TRAD_POSTFIX = (
+    ('余下', '餘下'),
+    ('其余', '其餘'),
+    ('剩余', '剩餘'),
+    ('余年', '餘年'),
+    ('余剩', '餘剩'),
+)
+
+
+def to_trad(s: str) -> str:
+    """Converts any Simplified Chinese characters in s to Traditional Chinese using macOS ICU."""
+    if not s:
+        return s
+    src = _CF.CFStringCreateWithCString(None, s.encode('utf-8'), _UTF8)
+    if not src:
+        return s
+    mut = _CF.CFStringCreateMutableCopy(None, 0, src)
+    _CF.CFRelease(src)
+    _CF.CFStringTransform(mut, None, _S2T_TRANSFORM, False)
+    n = _CF.CFStringGetLength(mut)
+    buf_len = _CF.CFStringGetMaximumSizeForEncoding(n, _UTF8) + 1
+    buf = ctypes.create_string_buffer(buf_len)
+    _CF.CFStringGetCString(mut, buf, buf_len, _UTF8)
+    _CF.CFRelease(mut)
+    out = buf.value.decode('utf-8')
+    for a, b in _TRAD_POSTFIX:
+        if a in out:
+            out = out.replace(a, b)
+    return out
+
+
+# MorphGNT (NT) decoders (Traditional Chinese)
 NT_POS_MAP = {
-    'A-': '形容词', 'C-': '连词', 'D-': '副词', 'I-': '感叹词',
-    'N-': '名词', 'P-': '介词', 'RA': '定冠词', 'RD': '指示代词',
-    'RI': '疑问/不定代词', 'RP': '人称代词', 'RR': '关系代词',
-    'V-': '动词', 'X-': '小品词'
+    'A-': '形容詞', 'C-': '連詞', 'D-': '副詞', 'I-': '感嘆詞',
+    'N-': '名詞', 'P-': '介詞', 'RA': '定冠詞', 'RD': '指示代詞',
+    'RI': '疑問/不定代詞', 'RP': '人稱代詞', 'RR': '關係代詞',
+    'V-': '動詞', 'X-': '小品詞'
 }
-PERSON_MAP = {'1': '第一人称', '2': '第二人称', '3': '第三人称'}
-TENSE_MAP = {'P': '现在时', 'I': '未完成过去时', 'F': '将来时', 'A': '不定过去时', 'X': '完成时', 'Y': '过去完成时'}
-VOICE_MAP = {'A': '主动态', 'M': '关身态', 'P': '被动态'}
-MOOD_MAP = {'I': '直说语气', 'D': '命令语气', 'S': '假设语气', 'O': '祈愿语气', 'N': '不定式', 'P': '分词'}
-CASE_MAP = {'N': '主格', 'G': '属格', 'D': '与格', 'A': '宾格', 'V': '呼格'}
-NUM_MAP = {'S': '单数', 'P': '复数'}
-GEN_MAP = {'M': '阳性', 'F': '阴性', 'N': '中性'}
-DEG_MAP = {'C': '比较级', 'S': '最高级'}
+PERSON_MAP = {'1': '第一人稱', '2': '第二人稱', '3': '第三人稱'}
+TENSE_MAP = {'P': '現在時', 'I': '未完成過去時', 'F': '將來時', 'A': '不定過去時', 'X': '完成時', 'Y': '過去完成時'}
+VOICE_MAP = {'A': '主動態', 'M': '關身態', 'P': '被動態'}
+MOOD_MAP = {'I': '直說語氣', 'D': '命令語氣', 'S': '假設語氣', 'O': '祈願語氣', 'N': '不定式', 'P': '分詞'}
+CASE_MAP = {'N': '主格', 'G': '屬格', 'D': '與格', 'A': '賓格', 'V': '呼格'}
+NUM_MAP = {'S': '單數', 'P': '複數'}
+GEN_MAP = {'M': '陽性', 'F': '陰性', 'N': '中性'}
+DEG_MAP = {'C': '比較級', 'S': '最高級'}
 
 OT_POS_MAP = {
-    'A': '形容词', 'C': '连词', 'D': '副词', 'I': '感叹词',
-    'N': '名词', 'P': '介词', 'RA': '定冠词', 'RD': '指示代词',
-    'RI': '疑问/不定代词', 'RP': '人称代词', 'RR': '关系代词',
-    'V': '动词', 'X': '小品词', 'M': '数词'
+    'A': '形容詞', 'C': '連詞', 'D': '副詞', 'I': '感嘆詞',
+    'N': '名詞', 'P': '介詞', 'RA': '定冠詞', 'RD': '指示代詞',
+    'RI': '疑問/不定代詞', 'RP': '人稱代詞', 'RR': '關係代詞',
+    'V': '動詞', 'X': '小品詞', 'M': '數詞'
 }
 
 
@@ -179,6 +230,8 @@ def parse_chinese_md(md_path: Path, is_psalm: bool = False) -> dict:
         parts = raw.split('---', 2)
         if len(parts) == 3:
             raw = parts[2]
+    # Convert any Simplified Chinese in source text to Traditional Chinese during processing
+    raw = to_trad(raw)
 
     # Extract footnotes [^n]: ...
     footnotes = []
@@ -290,11 +343,11 @@ def parse_chinese_md(md_path: Path, is_psalm: bool = False) -> dict:
                 vtxt = re.sub(r'<br\s*/?>\s*[＊*]\s*', '', vtxt)
                 vtxt = re.sub(r'[＊*]\s*', '', vtxt)
                 vtxt = re.sub(r'<br\s*/?>\s*', '', vtxt)
-            # Convert [^n] into hoverable <sup class="orig-fn">[注n]</sup>
+            # Convert [^n] into hoverable <sup class="orig-fn">[註n]</sup>
             def repl_fn(m):
                 fid = int(m.group(1))
                 ft = fn_map.get(fid, '').replace('"', '&quot;')
-                return f'<sup class="orig-fn" title="原注：{ft}">[注{fid}]</sup>'
+                return f'<sup class="orig-fn" title="原註：{ft}">[註{fid}]</sup>'
             vtxt = re.sub(r'\[\^(\d+)\]', repl_fn, vtxt)
             verses[vn] = vtxt.strip()
 

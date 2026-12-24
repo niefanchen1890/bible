@@ -22,6 +22,7 @@ from lib_common import (
     lookup_abbott_smith,
     norm_greek_words,
     parse_chinese_md,
+    to_trad,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -91,7 +92,11 @@ def load_notes(book_id: str, ch: int) -> dict:
     p = NOTES_DIR / f"{book_id}-{ch}.json"
     if not p.exists():
         return {}
-    return json.loads(p.read_text(encoding="utf-8"))
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    return {
+        vn: [{"tag": to_trad(n.get("tag", "背景")), "text": to_trad(n.get("text", ""))} for n in items]
+        for vn, items in raw.items()
+    }
 
 
 def load_tr_index() -> dict:
@@ -477,7 +482,7 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
                 parts = raw_md.split("---", 2)
                 if len(parts) == 3:
                     raw_md = parts[2]
-            zh_crossref_note = re.sub(r"^#+\s*", "", raw_md.strip()).strip()
+            zh_crossref_note = to_trad(re.sub(r"^#+\s*", "", raw_md.strip()).strip())
             all_vnums = sorted(
                 int(v_s) for (bk, c_i, v_s) in lxx_all.keys()
                 if bk == lxx_code and c_i == ch and v_s.isdigit()
