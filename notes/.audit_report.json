@@ -1,6 +1,6 @@
 {
-  "total_files": 65,
-  "passed": 46,
+  "total_files": 70,
+  "passed": 51,
   "warnings": 19,
   "errors": 0,
   "chapters": {
@@ -403,6 +403,33 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-46": {
+      "book_zh": "創世記",
+      "chapter": 46,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-47": {
+      "book_zh": "創世記",
+      "chapter": 47,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-48": {
+      "book_zh": "創世記",
+      "chapter": 48,
+      "verses": 5,
+      "notes": 5,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-5": {
       "book_zh": "創世記",
       "chapter": 5,
@@ -558,11 +585,29 @@
       "errors": [],
       "warnings": []
     },
+    "matthew-19": {
+      "book_zh": "馬太福音",
+      "chapter": 19,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "matthew-2": {
       "book_zh": "馬太福音",
       "chapter": 2,
       "verses": 8,
       "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-20": {
+      "book_zh": "馬太福音",
+      "chapter": 20,
+      "verses": 10,
+      "notes": 10,
       "status": "passed",
       "errors": [],
       "warnings": []
