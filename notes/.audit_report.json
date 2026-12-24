@@ -1,6 +1,6 @@
 {
-  "total_files": 40,
-  "passed": 22,
+  "total_files": 45,
+  "passed": 27,
   "warnings": 18,
   "errors": 0,
   "chapters": {
@@ -255,6 +255,33 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-31": {
+      "book_zh": "創世記",
+      "chapter": 31,
+      "verses": 12,
+      "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-32": {
+      "book_zh": "創世記",
+      "chapter": 32,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-33": {
+      "book_zh": "創世記",
+      "chapter": 33,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-4": {
       "book_zh": "創世記",
       "chapter": 4,
@@ -340,6 +367,15 @@
       "errors": [],
       "warnings": []
     },
+    "matthew-10": {
+      "book_zh": "馬太福音",
+      "chapter": 10,
+      "verses": 14,
+      "notes": 14,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "matthew-2": {
       "book_zh": "馬太福音",
       "chapter": 2,
@@ -408,6 +444,15 @@
       "warnings": [
         "第 17 節第 1 條（異文）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：ἁμαρτίας, φέρει"
       ]
+    },
+    "matthew-9": {
+      "book_zh": "馬太福音",
+      "chapter": 9,
+      "verses": 14,
+      "notes": 14,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "psalm-23": {
       "book_zh": "詩篇",
