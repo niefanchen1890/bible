@@ -1,6 +1,6 @@
 {
-  "total_files": 45,
-  "passed": 27,
+  "total_files": 50,
+  "passed": 32,
   "warnings": 18,
   "errors": 0,
   "chapters": {
@@ -282,6 +282,33 @@
       "errors": [],
       "warnings": []
     },
+    "genesis-34": {
+      "book_zh": "創世記",
+      "chapter": 34,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-35": {
+      "book_zh": "創世記",
+      "chapter": 35,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-36": {
+      "book_zh": "創世記",
+      "chapter": 36,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-4": {
       "book_zh": "創世記",
       "chapter": 4,
@@ -370,6 +397,24 @@
     "matthew-10": {
       "book_zh": "馬太福音",
       "chapter": 10,
+      "verses": 14,
+      "notes": 14,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-11": {
+      "book_zh": "馬太福音",
+      "chapter": 11,
+      "verses": 13,
+      "notes": 13,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-12": {
+      "book_zh": "馬太福音",
+      "chapter": 12,
       "verses": 14,
       "notes": 14,
       "status": "passed",
