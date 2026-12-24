@@ -1,6 +1,6 @@
 {
-  "total_files": 55,
-  "passed": 36,
+  "total_files": 60,
+  "passed": 41,
   "warnings": 19,
   "errors": 0,
   "chapters": {
@@ -349,6 +349,33 @@
         "第 13 節第 1 條（異文）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：עָוֺן"
       ]
     },
+    "genesis-40": {
+      "book_zh": "創世記",
+      "chapter": 40,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-41": {
+      "book_zh": "創世記",
+      "chapter": 41,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "genesis-42": {
+      "book_zh": "創世記",
+      "chapter": 42,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "genesis-5": {
       "book_zh": "創世記",
       "chapter": 5,
@@ -467,6 +494,24 @@
       "warnings": [
         "第 20 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：σπυρίς"
       ]
+    },
+    "matthew-15": {
+      "book_zh": "馬太福音",
+      "chapter": 15,
+      "verses": 12,
+      "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-16": {
+      "book_zh": "馬太福音",
+      "chapter": 16,
+      "verses": 13,
+      "notes": 13,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "matthew-2": {
       "book_zh": "馬太福音",
