@@ -1,7 +1,7 @@
 {
-  "total_files": 75,
-  "passed": 53,
-  "warnings": 22,
+  "total_files": 80,
+  "passed": 57,
+  "warnings": 23,
   "errors": 0,
   "chapters": {
     "exodus-1": {
@@ -14,6 +14,35 @@
       "warnings": [
         "第 1 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：Ἔξοδος"
       ]
+    },
+    "exodus-2": {
+      "book_zh": "出埃及記",
+      "chapter": 2,
+      "verses": 7,
+      "notes": 7,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 16 節第 1 條（異文）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：יִתְרוֹ"
+      ]
+    },
+    "exodus-3": {
+      "book_zh": "出埃及記",
+      "chapter": 3,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-4": {
+      "book_zh": "出埃及記",
+      "chapter": 4,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "genesis-1": {
       "book_zh": "創世記",
@@ -657,6 +686,24 @@
     "matthew-22": {
       "book_zh": "馬太福音",
       "chapter": 22,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-23": {
+      "book_zh": "馬太福音",
+      "chapter": 23,
+      "verses": 12,
+      "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-24": {
+      "book_zh": "馬太福音",
+      "chapter": 24,
       "verses": 9,
       "notes": 9,
       "status": "passed",
