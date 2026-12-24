@@ -797,7 +797,7 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
                     li_html = "".join(f'<li class="app-entry" lang="grc">{html.escape(e)}</li>' for e in app_entries)
                     sub_parts.append(
                         '<div class="app-sub">'
-                        '<span class="src-pill src-sbl">SBLGNT 官方校勘記 (CC BY 4.0)</span>'
+                        '<span class="src-pill src-sbl">SBLGNT 官方校勘記</span>'
                         f'<ul class="app-list">{li_html}</ul>'
                         '</div>'
                     )
