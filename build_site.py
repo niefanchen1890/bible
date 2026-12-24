@@ -912,7 +912,8 @@ def render_book_groups(results: list, is_nt: bool = False) -> str:
                 f'<div class="book-card-meta">{meta}</div>'
                 f'</a>'
             )
-        out.append(f'<h3 class="group-title">{html.escape(g)}</h3><div class="book-grid">{"".join(cards)}</div>')
+        heading = f'<h3 class="group-title">{html.escape(g)}</h3>' if len(seen) > 1 else ''
+        out.append(f'{heading}<div class="book-grid">{"".join(cards)}</div>')
     return "".join(out)
 
 
@@ -929,7 +930,7 @@ def build_index(ot_results: list, dc_results: list, nt_results: list):
 </section>
 
 <section class="section-block" id="dc-books">
-  <h2 class="section-heading">次經／旁經 15 卷</h2>
+  <h2 class="section-heading">次經 15 卷</h2>
   {render_book_groups(dc_results, is_nt=False)}
 </section>
 
@@ -962,7 +963,7 @@ def build_about(ot_results: list, dc_results: list, nt_results: list):
   <ul>
     <li><strong>全本總計</strong>：舊約 39 卷（{ot_ch} 章 / {ot_v:,} 節）+ 次經 15 卷（{dc_ch} 章 / {dc_v:,} 節）+ 新約 27 卷（{nt_ch} 章 / {nt_v:,} 節）＝ <strong>{ot_ch + dc_ch + nt_ch:,} 章 / {ot_v + dc_v + nt_v:,} 節</strong>。</li>
     <li><strong>舊約正典（39 卷）</strong>：共 {ot_ch} 章 · {ot_v:,} 節（LXX Rahlfs 1935 + WLC 希伯來文對照）。詩篇 151 篇已全數清除禮儀星號（<code>＊</code>）並附 MT/LXX 雙編號。</li>
-    <li><strong>次經／旁經（15 卷）</strong>：共 {dc_ch} 章 · {dc_v:,} 節（七十士譯本 LXX Rahlfs 1935），包含瑪拿西禱言（Odes 12）、三童歌（Dan 3:24–90）、以斯帖補編（甲–己）；《以斯拉續篇下》（4 Esdras）因古希臘文原稿佚失而保留中文底本與存世說明。</li>
+    <li><strong>次經（15 卷）</strong>：共 {dc_ch} 章 · {dc_v:,} 節（七十士譯本 LXX Rahlfs 1935），包含瑪拿西禱言（Odes 12）、三童歌（Dan 3:24–90）、以斯帖補編（甲–己）；《以斯拉續篇下》（4 Esdras）因古希臘文原稿佚失而保留中文底本與存世說明。</li>
     <li><strong>新約全書（27 卷）</strong>：共 {nt_ch} 章 · {nt_v:,} 節（SBLGNT + MorphGNT + 官方校勘記 + TR 對照），含 SBLGNT 官方校勘記 {nt_app:,} 節、TR 差異 {nt_tr:,} 節。</li>
   </ul>
 </section>
