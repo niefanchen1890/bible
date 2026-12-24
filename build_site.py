@@ -331,10 +331,11 @@ def resolve_lxx_tokens(lxx_code, ch: int, vn: int, lxx_all: dict, esth_adds: dic
 
 def render_shell(title: str, active_nav: str, body_html: str, extra_scripts: str = "") -> str:
     nav_items = [
-        ("index.html", "全書總目 (81卷)", "home"),
-        ("index.html#ot-books", "舊約 39 卷 (LXX)", "ot"),
-        ("index.html#dc-books", "次經 15 卷 (LXX)", "dc"),
-        ("index.html#nt-books", "新約 27 卷 (SBLGNT)", "nt"),
+        ("index.html", "全書總目", "home"),
+        ("index.html#ot-books", "舊約 39 卷", "ot"),
+        ("index.html#dc-books", "次經 15 卷", "dc"),
+        ("index.html#nt-books", "新約 27 卷", "nt"),
+        ("about.html", "關於", "about"),
     ]
     nav_html = "\n".join(
         f'<a href="{href}"{" aria-current=\"page\"" if active_nav == key else ""}>{label}</a>'
@@ -353,7 +354,7 @@ def render_shell(title: str, active_nav: str, body_html: str, extra_scripts: str
     <div class="wrap">
       <div class="brand-row">
         <a class="brand" href="index.html">施約瑟官話修訂本 · 希臘文聖經研讀版</a>
-        <span class="badge-proto">81 卷全本 · 1,362 章</span>
+        <span class="badge-proto">81 卷全本</span>
       </div>
       <nav class="top-nav" aria-label="主導覽">
         {nav_html}
@@ -365,7 +366,7 @@ def render_shell(title: str, active_nav: str, body_html: str, extra_scripts: str
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      中文底本：施約瑟官話譯本修訂版（京委本底子，81 卷全本） · 新約：SBLGNT (CC BY 4.0) / MorphGNT / TR (PD) / Abbott-Smith (1922, PD) · 舊約與次經：LXX Rahlfs 1935 (PD) / CCAT / WLC (PD)
+      施約瑟官話修訂本 · 希臘文聖經研讀版 · <a href="about.html">關於與版權說明</a>
     </div>
   </footer>
   {extra_scripts}
@@ -855,6 +856,31 @@ def render_book_groups(results: list, is_nt: bool = False) -> str:
 
 
 def build_index(ot_results: list, dc_results: list, nt_results: list):
+    body_html = f"""
+<div class="chapter-head">
+  <p class="greek-book-title" lang="grc">Η ΠΑΛΑΙΑ ΚΑΙ Η ΚΑΙΝΗ ΔΙΑΘΗΚΗ</p>
+  <h1>施約瑟官話修訂本 · 希臘文聖經研讀版</h1>
+</div>
+
+<section class="section-block" id="ot-books">
+  <h2 class="section-heading">舊約正典 39 卷</h2>
+  {render_book_groups(ot_results, is_nt=False)}
+</section>
+
+<section class="section-block" id="dc-books">
+  <h2 class="section-heading">次經／旁經 15 卷</h2>
+  {render_book_groups(dc_results, is_nt=False)}
+</section>
+
+<section class="section-block" id="nt-books">
+  <h2 class="section-heading">新約全書 27 卷</h2>
+  {render_book_groups(nt_results, is_nt=True)}
+</section>
+"""
+    (DIST / "index.html").write_text(render_shell("81 卷全本總目", "home", body_html), encoding="utf-8")
+
+
+def build_about(ot_results: list, dc_results: list, nt_results: list):
     ot_ch = sum(r["chapters"] for _, r in ot_results)
     ot_v = sum(r["verses"] for _, r in ot_results)
     dc_ch = sum(r["chapters"] for _, r in dc_results)
@@ -866,56 +892,43 @@ def build_index(ot_results: list, dc_results: list, nt_results: list):
 
     body_html = f"""
 <div class="chapter-head">
-  <p class="greek-book-title" lang="grc">Η ΠΑΛΑΙΑ ΚΑΙ Η ΚΑΙΝΗ ΔΙΑΘΗΚΗ · SEPTUAGINTA &amp; SBLGNT</p>
-  <h1>施約瑟官話修訂本 · 希臘文聖經研讀版（81 卷全本）</h1>
-  <p class="meta-line">舊約 39 卷（{ot_ch} 章 / {ot_v:,} 節）+ 次經 15 卷（{dc_ch} 章 / {dc_v:,} 節）+ 新約 27 卷（{nt_ch} 章 / {nt_v:,} 節）＝ <strong>{ot_ch + dc_ch + nt_ch:,} 章 / {ot_v + dc_v + nt_v:,} 節</strong></p>
+  <p class="greek-book-title" lang="grc">ΠΕΡΙ ΤΗΣ ΕΚΔΟΣΕΩΣ · ABOUT &amp; COPYRIGHT</p>
+  <h1>關於本站與版權說明</h1>
 </div>
 
-<section class="index-grid">
-  <a class="index-card" href="john-1.html">
-    <span class="card-tag tag-nt">新約示範精讀 · 含完整研讀筆記</span>
-    <h2>約翰福音 第 1 章</h2>
-    <p>SBLGNT (2010) 校勘底本 + MorphGNT 逐詞詞形 + SBLGNT 官方校勘記 + Textus Receptus 逐節差異 + Abbott-Smith (1922) 辭典。</p>
-    <span class="card-cta">進入約翰福音第 1 章 &rarr;</span>
-  </a>
-  <a class="index-card" href="psalm-23.html">
-    <span class="card-tag tag-ot">舊約示範精讀 · 含完整研讀筆記</span>
-    <h2>詩篇 第 23 篇（LXX 第 22 篇）</h2>
-    <p>已移除禮儀星號（＊） · LXX Rahlfs 1935 希臘文 + CCAT 詞形 + WLC 希伯來文馬索拉對照 + 雙編號標註 + 雙層辭典回退。</p>
-    <span class="card-cta">進入詩篇第 23 篇 &rarr;</span>
-  </a>
-</section>
-
-<section class="section-block" id="ot-books">
-  <h2 class="section-heading">舊約正典 39 卷（LXX Rahlfs 1935 + WLC 希伯來文對照）</h2>
-  <p class="meta-line" style="margin-bottom:10px;">共 {ot_ch} 章 · {ot_v:,} 節 · 詩篇 151 篇已全數清除禮儀星號（＊）並附 MT/LXX 雙編號</p>
-  {render_book_groups(ot_results, is_nt=False)}
-</section>
-
-<section class="section-block" id="dc-books">
-  <h2 class="section-heading">次經／旁經 15 卷（七十士譯本 LXX Rahlfs 1935）</h2>
-  <p class="meta-line" style="margin-bottom:10px;">共 {dc_ch} 章 · {dc_v:,} 節 · 含瑪拿西禱言（Odes 12）、三童歌（Dan 3:24–90）、以斯帖補編（甲–己）</p>
-  {render_book_groups(dc_results, is_nt=False)}
-</section>
-
-<section class="section-block" id="nt-books">
-  <h2 class="section-heading">新約全書 27 卷（SBLGNT + MorphGNT + 官方校勘記 + TR 對照）</h2>
-  <p class="meta-line" style="margin-bottom:10px;">共 {nt_ch} 章 · {nt_v:,} 節 · SBLGNT 官方校勘記 {nt_app:,} 節 · TR 差異 {nt_tr:,} 節</p>
-  {render_book_groups(nt_results, is_nt=True)}
+<section class="colophon" style="margin-top:0;">
+  <h3>一、收錄規模與結構</h3>
+  <ul>
+    <li><strong>全本總計</strong>：舊約 39 卷（{ot_ch} 章 / {ot_v:,} 節）+ 次經 15 卷（{dc_ch} 章 / {dc_v:,} 節）+ 新約 27 卷（{nt_ch} 章 / {nt_v:,} 節）＝ <strong>{ot_ch + dc_ch + nt_ch:,} 章 / {ot_v + dc_v + nt_v:,} 節</strong>。</li>
+    <li><strong>舊約正典（39 卷）</strong>：共 {ot_ch} 章 · {ot_v:,} 節（LXX Rahlfs 1935 + WLC 希伯來文對照）。詩篇 151 篇已全數清除禮儀星號（<code>＊</code>）並附 MT/LXX 雙編號。</li>
+    <li><strong>次經／旁經（15 卷）</strong>：共 {dc_ch} 章 · {dc_v:,} 節（七十士譯本 LXX Rahlfs 1935），包含瑪拿西禱言（Odes 12）、三童歌（Dan 3:24–90）、以斯帖補編（甲–己）；《以斯拉續篇下》（4 Esdras）因古希臘文原稿佚失而保留中文底本與存世說明。</li>
+    <li><strong>新約全書（27 卷）</strong>：共 {nt_ch} 章 · {nt_v:,} 節（SBLGNT + MorphGNT + 官方校勘記 + TR 對照），含 SBLGNT 官方校勘記 {nt_app:,} 節、TR 差異 {nt_tr:,} 節。</li>
+  </ul>
 </section>
 
 <section class="colophon">
-  <h3>本網站文本與資料來源規範</h3>
+  <h3>二、閱讀模式與編輯規範</h3>
+  <ul>
+    <li><strong>四種閱讀模式</strong>：各章提供「完整研讀」、「僅原始底檔」、「希中並列」、「純中文」四種模式，點擊任意希臘文詞彙可即時查閱詞元（Lemma）、詞形解析與辭典釋義。</li>
+    <li><strong>嚴格分層原則</strong>：所有一手原始底檔（中文經文、希臘文原文、詞形、官方校勘記、TR／WLC 對照、辭典）與 AI 輔助生成的「別譯／文法／異文／背景」研讀筆記嚴格分離。研讀筆記均附「AI 依原始底檔輔助生成」標記，並可隨時切換至「僅原始底檔」模式隱藏之。</li>
+  </ul>
+</section>
+
+<section class="colophon">
+  <h3>三、文本來源與版權授權（Copyright &amp; Licenses）</h3>
   <ul>
     <li><strong>中文底本</strong>：施約瑟官話譯本修訂版（京委本底子，81 卷 1,362 章原文照錄；詩篇依規範移除禮儀星號 <code>＊</code>）。</li>
-    <li><strong>新約希臘文與校勘</strong>：SBLGNT (2010, CC BY 4.0) + MorphGNT (CC BY-SA 3.0) + Faithlife SBLGNT Official Apparatus (CC BY 4.0) + Textus Receptus (Public Domain) 程式自動比對。</li>
-    <li><strong>舊約與次經希臘文</strong>：Septuaginta Rahlfs 1935 (Public Domain) + CCAT/JTauber Morphology；舊約 39 卷附 Westminster Leningrad Codex (WLC, Public Domain) 希伯來文對照。</li>
-    <li><strong>辭典系統</strong>：G. Abbott-Smith, <em>A Manual Greek Lexicon of the New Testament</em> (1922, Public Domain)；舊約與次經獨有詞自動回退至 LXX Rahlfs 開放詞表。</li>
-    <li><strong>分層原則</strong>：所有原始底檔與 AI 輔助研讀筆記嚴格分層顯示，隨時可切換「僅原始底檔」模式檢視純一手資料。</li>
+    <li><strong>新約希臘文底本</strong>：<em>The Greek New Testament: SBL Edition</em>（SBLGNT, 2010, Michael W. Holmes 編），依 <strong>CC BY 4.0</strong> 授權使用。</li>
+    <li><strong>新約逐詞詞形</strong>：MorphGNT（James Tauber 編製），依 <strong>CC BY-SA 3.0</strong> 授權使用。</li>
+    <li><strong>新約官方校勘記</strong>：Faithlife / SBLGNT Official Critical Apparatus，依 <strong>CC BY 4.0</strong> 授權使用。</li>
+    <li><strong>公認文本對照</strong>：Textus Receptus（TR, Scrivener 1894），屬<strong>公有領域（Public Domain）</strong>，本站採程式逐節自動比對呈現差異。</li>
+    <li><strong>舊約與次經希臘文</strong>：<em>Septuaginta</em>（Alfred Rahlfs 1935），屬<strong>公有領域（Public Domain）</strong>；詞形解析採用 CCAT / James Tauber 開放語料。</li>
+    <li><strong>舊約希伯來文對照</strong>：Westminster Leningrad Codex（WLC），屬<strong>公有領域（Public Domain）</strong>。</li>
+    <li><strong>希臘文辭典</strong>：G. Abbott-Smith, <em>A Manual Greek Lexicon of the New Testament</em>（1922），屬<strong>公有領域（Public Domain）</strong>；舊約與次經獨有詞自動回退至 LXX Rahlfs 開放詞表。</li>
   </ul>
 </section>
 """
-    (DIST / "index.html").write_text(render_shell("81 卷全本總目", "home", body_html), encoding="utf-8")
+    (DIST / "about.html").write_text(render_shell("關於與版權說明", "about", body_html), encoding="utf-8")
 
 
 def main():
@@ -958,8 +971,9 @@ def main():
         nt_results.append((b, st))
     print(f"  -> Built {sum(r['chapters'] for _, r in nt_results)} NT chapters.")
 
-    print("Building index.html...")
+    print("Building index.html & about.html...")
     build_index(ot_results, dc_results, nt_results)
+    build_about(ot_results, dc_results, nt_results)
 
     dt = time.time() - t0
     total_html = len(list(DIST.glob("*.html")))
