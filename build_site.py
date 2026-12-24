@@ -7,6 +7,7 @@ Full 81-Book Production Static Site Generator:
   - 27 New Testament Books (SBLGNT 2010 + MorphGNT + Official Apparatus + TR diff + Abbott-Smith)
   - Psalms: liturgical asterisk ＊ / * stripped verbatim
 """
+import difflib
 import html
 import json
 import re
@@ -649,6 +650,59 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
     return stats
 
 
+
+def render_tr_diff_html(sbl_toks: list, tr_text: str):
+    """Compares SBLGNT tokens against TR text word-by-word and returns (summary_html, highlighted_tr_html)."""
+    sbl_pairs = []
+    for t in sbl_toks:
+        surf = re.sub(r'[⸀⸁⸂⸃⸄⸅]', '', t["text"]).strip()
+        norms = norm_greek_words(surf)
+        if norms:
+            sbl_pairs.append((surf, norms[0]))
+
+    tr_pairs = []
+    for raw_w in tr_text.split():
+        norms = norm_greek_words(raw_w)
+        if norms:
+            tr_pairs.append((raw_w, norms[0]))
+
+    sbl_norms = [n for _, n in sbl_pairs]
+    tr_norms = [n for _, n in tr_pairs]
+
+    sm = difflib.SequenceMatcher(None, sbl_norms, tr_norms, autojunk=False)
+    tr_parts = []
+    chips = []
+
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for surf, _ in tr_pairs[j1:j2]:
+                tr_parts.append(html.escape(surf))
+        elif tag == "replace":
+            s_phrase = " ".join(surf for surf, _ in sbl_pairs[i1:i2])
+            t_phrase = " ".join(surf for surf, _ in tr_pairs[j1:j2])
+            tr_parts.append(f'<mark class="tr-diff-chg">{html.escape(t_phrase)}</mark>')
+            chips.append(
+                f'<span class="tr-chip tr-chip-chg" title="SBLGNT 與 TR 替換">'
+                f'{html.escape(s_phrase)} → <strong>{html.escape(t_phrase)}</strong></span>'
+            )
+        elif tag == "insert":
+            t_phrase = " ".join(surf for surf, _ in tr_pairs[j1:j2])
+            tr_parts.append(f'<mark class="tr-diff-add">{html.escape(t_phrase)}</mark>')
+            chips.append(
+                f'<span class="tr-chip tr-chip-add" title="TR 多出此字詞">'
+                f'+ <strong>{html.escape(t_phrase)}</strong></span>'
+            )
+        elif tag == "delete":
+            s_phrase = " ".join(surf for surf, _ in sbl_pairs[i1:i2])
+            chips.append(
+                f'<span class="tr-chip tr-chip-del" title="TR 省略此字詞（SBLGNT 有）">'
+                f'− <s>{html.escape(s_phrase)}</s></span>'
+            )
+
+    summary_html = f'<div class="tr-diff-summary" lang="grc">{"".join(chips)}</div>' if chips else ""
+    return summary_html, " ".join(tr_parts)
+
+
 def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
     bnum, book_id, book_zh, book_gr, total_ch, morph_file, app_file, tr_name, group = book_tuple
     morph_verses = parse_morphgnt_book(VENDOR / "morphgnt" / morph_file)
@@ -744,10 +798,12 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
                         '</div>'
                     )
                 if tr_differs:
+                    tr_summary_html, tr_hl_html = render_tr_diff_html(toks, tr_text)
                     sub_parts.append(
                         '<div class="app-sub">'
-                        '<span class="src-pill src-tr">公認文本 Textus Receptus (PD) 對照</span>'
-                        f'<p class="tr-line" lang="grc">{html.escape(tr_text)}</p>'
+                        '<span class="src-pill src-tr">公認文本 Textus Receptus (PD) 對照（標亮處為與 SBLGNT 差異詞）</span>'
+                        f'{tr_summary_html}'
+                        f'<p class="tr-line" lang="grc">{tr_hl_html}</p>'
                         '</div>'
                     )
                 app_box = (
