@@ -1,6 +1,6 @@
 {
-  "total_files": 80,
-  "passed": 57,
+  "total_files": 85,
+  "passed": 62,
   "warnings": 23,
   "errors": 0,
   "chapters": {
@@ -40,6 +40,33 @@
       "chapter": 4,
       "verses": 9,
       "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-5": {
+      "book_zh": "出埃及記",
+      "chapter": 5,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-6": {
+      "book_zh": "出埃及記",
+      "chapter": 6,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-7": {
+      "book_zh": "出埃及記",
+      "chapter": 7,
+      "verses": 6,
+      "notes": 6,
       "status": "passed",
       "errors": [],
       "warnings": []
@@ -706,6 +733,24 @@
       "chapter": 24,
       "verses": 9,
       "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-25": {
+      "book_zh": "馬太福音",
+      "chapter": 25,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-26": {
+      "book_zh": "馬太福音",
+      "chapter": 26,
+      "verses": 12,
+      "notes": 12,
       "status": "passed",
       "errors": [],
       "warnings": []
