@@ -29,10 +29,31 @@ from lib_common import (
 ROOT = Path(__file__).resolve().parent
 PROJECT_DIR = ROOT.parent
 ZH_DIR = PROJECT_DIR / "聖經·施約瑟官話譯本修訂版"
+SSEB_DIR = PROJECT_DIR / "SSEB"
 VENDOR = ROOT / "vendor" / "vendor_bundle"
 NOTES_DIR = ROOT / "notes"
 DIST = ROOT / "dist"
 PROTO_DATA = PROJECT_DIR / "site-prototype" / "data"
+
+BOOK_ID_TO_SSEB = {
+    # 舊約正典 39 卷
+    "genesis": "GEN", "exodus": "EXO", "leviticus": "LEV", "numbers": "NUM", "deuteronomy": "DEU",
+    "joshua": "JOS", "judges": "JDG", "ruth": "RUT", "1-samuel": "1SA", "2-samuel": "2SA",
+    "1-kings": "1KI", "2-kings": "2KI", "1-chronicles": "1CH", "2-chronicles": "2CH",
+    "ezra": "EZR", "nehemiah": "NEH", "esther": "EST", "job": "JOB", "psalm": "PSA",
+    "proverbs": "PRO", "ecclesiastes": "ECC", "song-of-solomon": "SNG", "isaiah": "ISA",
+    "jeremiah": "JER", "lamentations": "LAM", "ezekiel": "EZK", "daniel": "DAN",
+    "hosea": "HOS", "joel": "JOL", "amos": "AMO", "obadiah": "OBA", "jonah": "JON",
+    "micah": "MIC", "nahum": "NAM", "habakkuk": "HAB", "zephaniah": "ZEP",
+    "haggai": "HAG", "zechariah": "ZEC", "malachi": "MAL",
+    # 新約全書 27 卷
+    "matthew": "MAT", "mark": "MRK", "luke": "LUK", "john": "JHN", "acts": "ACT",
+    "romans": "ROM", "1-corinthians": "1CO", "2-corinthians": "2CO", "galatians": "GAL",
+    "ephesians": "EPH", "philippians": "PHP", "colossians": "COL", "1-thessalonians": "1TH",
+    "2-thessalonians": "2TH", "1-timothy": "1TI", "2-timothy": "2TI", "titus": "TIT",
+    "philemon": "PHM", "hebrews": "HEB", "james": "JAS", "1-peter": "1PE", "2-peter": "2PE",
+    "1-john": "1JN", "2-john": "2JN", "3-john": "3JN", "jude": "JUD", "revelation": "REV",
+}
 
 TAG_CLASS = {
     "别译": "tag-gloss", "別譯": "tag-gloss",
@@ -121,6 +142,23 @@ def load_wlc_all() -> dict:
             cnum = c["chapter"]
             for v in c["verses"]:
                 idx[(bname, cnum, v["verse"])] = v["text"].strip()
+    return idx
+
+
+def load_sseb_all() -> dict:
+    """Loads all Schereschewsky Easy Wenli Bible (SSEB) JSON files (66 books, 1,189 chapters)."""
+    idx = {}
+    if not SSEB_DIR.exists():
+        return idx
+    for p in sorted(SSEB_DIR.glob("sseb_*.json")):
+        m = re.match(r"^sseb_([A-Z0-9]+)_(\d+)\.json$", p.name)
+        if not m:
+            continue
+        bk, ch = m.group(1), int(m.group(2))
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for vk, vt in data.get("verses", {}).items():
+            if str(vk).isdigit() and isinstance(vt, str) and vt.strip():
+                idx[(bk, ch, int(vk))] = vt.strip()
     return idx
 
 
@@ -411,8 +449,12 @@ POPOVER_HTML = """
 """
 
 
-def render_toolbar() -> str:
-    return """
+def render_toolbar(has_sseb: bool = False) -> str:
+    sseb_btn = (
+        '  <button id="sseb-toggle" class="sseb-toggle active" type="button" aria-pressed="true" title="切換顯示或隱藏施約瑟淺文理譯本對照">淺文理對照</button>\n'
+        if has_sseb else ""
+    )
+    return f"""
 <div class="toolbar" role="region" aria-label="閱讀模式切換">
   <span class="toolbar-label">閱讀模式</span>
   <div class="mode-group">
@@ -421,7 +463,7 @@ def render_toolbar() -> str:
     <button class="mode-btn" type="button" data-mode="bilingual" aria-pressed="false">希中並列</button>
     <button class="mode-btn" type="button" data-mode="zh-only" aria-pressed="false">純中文</button>
   </div>
-  <span class="toolbar-hint">點擊任意希臘文詞彙查看詞形與辭典</span>
+{sseb_btn}  <span class="toolbar-hint">點擊任意希臘文詞彙查看詞形與辭典</span>
 </div>
 """
 
@@ -462,13 +504,14 @@ def render_chapter_nav(book_id: str, book_zh: str, ch: int, total_ch: int, unit:
     return f'<div class="chapter-nav">{prev_link}{toc_link}{next_link}</div>'
 
 
-def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, esth_adds: dict, wlc_all: dict):
+def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, esth_adds: dict, wlc_all: dict, sseb_all: dict):
     bnum, book_id, book_zh, book_gr, total_ch, lxx_code, wlc_name, testament, group = book_tuple
     is_psalm = (book_id == "psalm")
     unit = "篇" if is_psalm else "章"
     nav_key = "ot" if testament == "OT" else "dc"
+    sseb_code = BOOK_ID_TO_SSEB.get(book_id)
 
-    stats = {"chapters": total_ch, "verses": 0, "lxx_verses": 0, "wlc_verses": 0, "noted_chapters": 0}
+    stats = {"chapters": total_ch, "verses": 0, "lxx_verses": 0, "wlc_verses": 0, "sseb_verses": 0, "noted_chapters": 0}
     toc_cards = []
 
     for ch in range(1, total_ch + 1):
@@ -501,6 +544,7 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
         chapter_lex = {}
         verse_blocks = []
         ch_lxx_cnt = 0
+        ch_sseb_cnt = 0
 
         for vn in all_vnums:
             hinfo = headings.get(vn)
@@ -511,9 +555,13 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
                     verse_blocks.append(f'<h3 class="pericope">{hinfo["title"]}</h3>')
 
             zh_html = zh_verses.get(vn, "")
+            sseb_text = sseb_all.get((sseb_code, ch, vn), "") if sseb_code else ""
             toks, lxx_ref_label = resolve_lxx_tokens(lxx_code, ch, vn, lxx_all, esth_adds)
             wlc_text = wlc_all.get((wlc_name, ch, vn), "") if wlc_name else ""
 
+            if sseb_text:
+                ch_sseb_cnt += 1
+                stats["sseb_verses"] += 1
             if toks:
                 ch_lxx_cnt += 1
                 stats["lxx_verses"] += 1
@@ -572,13 +620,18 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
                 )
 
             notes_html = render_notes_block(notes_map.get(str(vn), []))
+            sseb_div = (
+                f'<div class="verse-sseb"><span class="sseb-pill">淺文理</span>'
+                f'<span class="sseb-text">{html.escape(sseb_text)}</span></div>'
+                if sseb_text else ""
+            )
             gr_div = f'<div class="verse-gr" lang="grc">{" ".join(btn_parts)}</div>' if btn_parts else ""
 
             verse_blocks.append(
                 f'<article class="verse-block" id="v{vn}">'
                 f'<div class="verse-zh"><a class="verse-num" href="#v{vn}">{ch}:{vn}</a>'
                 f'<span class="zh-text">{zh_html}</span>{ref_badge}</div>'
-                f'{gr_div}{mt_box}{notes_html}'
+                f'{sseb_div}{gr_div}{mt_box}{notes_html}'
                 f'</article>'
             )
 
@@ -610,10 +663,10 @@ def build_ot_dc_book(book_tuple, zh_index: dict, as_index: dict, lxx_all: dict, 
 <div class="chapter-head">
   <p class="greek-book-title" lang="grc">{html.escape(gr_head)}</p>
   <h1>{html.escape(ch_title)}</h1>
-  <p class="meta-line">{html.escape(group)} · 共 {len(all_vnums)} 節 · LXX 對應 {ch_lxx_cnt} 節{incipit_line}{" · 含研讀筆記" if notes_map else ""}</p>
+  <p class="meta-line">{html.escape(group)} · 共 {len(all_vnums)} 節 · LXX 對應 {ch_lxx_cnt} 節{" · 含淺文理對照" if ch_sseb_cnt else ""}{incipit_line}{" · 含研讀筆記" if notes_map else ""}</p>
 </div>
 {ch_nav}
-{render_toolbar()}
+{render_toolbar(has_sseb=bool(ch_sseb_cnt))}
 {notice_html}
 <details class="jump">
   <summary>快速跳轉經節（共 {len(all_vnums)} 節）</summary>
@@ -707,12 +760,13 @@ def render_tr_diff_html(sbl_toks: list, tr_text: str):
     return summary_html, " ".join(tr_parts)
 
 
-def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
+def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict, sseb_all: dict):
     bnum, book_id, book_zh, book_gr, total_ch, morph_file, app_file, tr_name, group = book_tuple
     morph_verses = parse_morphgnt_book(VENDOR / "morphgnt" / morph_file)
     app_verses = parse_sblgnt_apparatus(VENDOR / "sblgntapp" / app_file)
+    sseb_code = BOOK_ID_TO_SSEB.get(book_id)
 
-    stats = {"chapters": total_ch, "verses": 0, "app_verses": 0, "tr_diffs": 0, "noted_chapters": 0}
+    stats = {"chapters": total_ch, "verses": 0, "app_verses": 0, "tr_diffs": 0, "sseb_verses": 0, "noted_chapters": 0}
     toc_cards = []
 
     for ch in range(1, total_ch + 1):
@@ -733,6 +787,7 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
         verse_blocks = []
         ch_app_cnt = 0
         ch_tr_cnt = 0
+        ch_sseb_cnt = 0
 
         for vn in all_vnums:
             hinfo = headings.get(vn)
@@ -743,6 +798,7 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
                     verse_blocks.append(f'<h3 class="pericope">{hinfo["title"]}</h3>')
 
             zh_html = zh_verses.get(vn, "")
+            sseb_text = sseb_all.get((sseb_code, ch, vn), "") if sseb_code else ""
             toks = morph_verses.get((ch, vn), [])
             app_entries = app_verses.get((ch, vn), [])
             tr_text = tr_index.get((tr_name, ch, vn), "")
@@ -750,6 +806,9 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
             sbl_text = " ".join(t["text"] for t in toks)
             tr_differs = bool(tr_text and toks and norm_greek_words(sbl_text) != norm_greek_words(tr_text))
 
+            if sseb_text:
+                ch_sseb_cnt += 1
+                stats["sseb_verses"] += 1
             if app_entries:
                 ch_app_cnt += 1
                 stats["app_verses"] += 1
@@ -819,13 +878,18 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
                 )
 
             notes_html = render_notes_block(notes_map.get(str(vn), []))
+            sseb_div = (
+                f'<div class="verse-sseb"><span class="sseb-pill">淺文理</span>'
+                f'<span class="sseb-text">{html.escape(sseb_text)}</span></div>'
+                if sseb_text else ""
+            )
             gr_div = f'<div class="verse-gr" lang="grc">{" ".join(btn_parts)}</div>' if btn_parts else ""
 
             verse_blocks.append(
                 f'<article class="verse-block" id="v{vn}">'
                 f'<div class="verse-zh"><a class="verse-num" href="#v{vn}">{ch}:{vn}</a>'
                 f'<span class="zh-text">{zh_html}</span>{"".join(badges)}</div>'
-                f'{gr_div}{app_box}{notes_html}'
+                f'{sseb_div}{gr_div}{app_box}{notes_html}'
                 f'</article>'
             )
 
@@ -839,10 +903,10 @@ def build_nt_book(book_tuple, zh_index: dict, as_index: dict, tr_index: dict):
 <div class="chapter-head">
   <p class="greek-book-title" lang="grc">{html.escape(book_gr)}</p>
   <h1>{html.escape(ch_title)}</h1>
-  <p class="meta-line">{html.escape(group)} · 共 {len(all_vnums)} 節 · SBLGNT 官方校勘記覆蓋 {ch_app_cnt} 節 · TR 差異 {ch_tr_cnt} 節{" · 含研讀筆記" if notes_map else ""}</p>
+  <p class="meta-line">{html.escape(group)} · 共 {len(all_vnums)} 節 · SBLGNT 官方校勘記覆蓋 {ch_app_cnt} 節 · TR 差異 {ch_tr_cnt} 節{" · 含淺文理對照" if ch_sseb_cnt else ""}{" · 含研讀筆記" if notes_map else ""}</p>
 </div>
 {ch_nav}
-{render_toolbar()}
+{render_toolbar(has_sseb=bool(ch_sseb_cnt))}
 <details class="jump">
   <summary>快速跳轉經節（共 {len(all_vnums)} 節）</summary>
   <div class="verse-grid">{jump_links}</div>
@@ -971,15 +1035,16 @@ def build_about(ot_results: list, dc_results: list, nt_results: list):
 <section class="colophon">
   <h3>二、閱讀模式與編輯規範</h3>
   <ul>
-    <li><strong>四種閱讀模式</strong>：各章提供「完整研讀」、「僅原始底檔」、「希中並列」、「純中文」四種模式，點擊任意希臘文詞彙可即時查閱詞元（Lemma）、詞形解析與辭典釋義。</li>
-    <li><strong>嚴格分層原則</strong>：所有一手原始底檔（中文經文、希臘文原文、詞形、官方校勘記、TR／WLC 對照、辭典）與「別譯／文法／異文／背景」研讀筆記嚴格分離，可隨時切換至「僅原始底檔」模式檢視純原始底檔。</li>
+    <li><strong>四種閱讀模式與淺文理對照</strong>：各章提供「完整研讀」、「僅原始底檔」、「希中並列」、「純中文」四種模式；正典 66 卷（舊約 39 卷與新約 27 卷，共 1,189 章）另附「淺文理對照」獨立開關，可於任意閱讀模式下即時顯示或隱藏施約瑟淺文理譯本逐節對照。點擊任意希臘文詞彙可即時查閱詞元（Lemma）、詞形解析與辭典釋義。</li>
+    <li><strong>嚴格分層原則</strong>：所有一手原始底檔（官話中文經文、淺文理譯本對照、希臘文原文、詞形、官方校勘記、TR／WLC 對照、辭典）與「別譯／文法／異文／背景」研讀筆記嚴格分離，可隨時切換至「僅原始底檔」模式檢視純原始底檔。</li>
   </ul>
 </section>
 
 <section class="colophon">
   <h3>三、文本來源與版權授權（Copyright &amp; Licenses）</h3>
   <ul>
-    <li><strong>中文底本</strong>：施約瑟官話譯本修訂版（京委本底子，81 卷 1,362 章原文照錄；參照思高聖經學會譯本〔思高本〕修訂標點符號並補充經文標題，詩篇依規範移除禮儀星號 <code>＊</code>）。</li>
+    <li><strong>中文主底本</strong>：施約瑟官話譯本修訂版（京委本底子，81 卷 1,362 章原文照錄；參照思高聖經學會譯本〔思高本〕修訂標點符號並補充經文標題，詩篇依規範移除禮儀星號 <code>＊</code>）。</li>
+    <li><strong>中文對照譯本</strong>：施約瑟淺文理聖經譯本（Schereschewsky Easy Wenli Bible / SSEB, 1902，屬<strong>公有領域 Public Domain</strong>），收錄正典 66 卷（舊約 39 卷＋新約 27 卷，共 1,189 章）逐節原文照錄對照。</li>
     <li><strong>新約希臘文底本</strong>：<em>The Greek New Testament: SBL Edition</em>（SBLGNT, 2010, Michael W. Holmes 編），依 <strong>CC BY 4.0</strong> 授權使用。</li>
     <li><strong>新約逐詞詞形</strong>：MorphGNT（James Tauber 編製），依 <strong>CC BY-SA 3.0</strong> 授權使用。</li>
     <li><strong>新約官方校勘記</strong>：Faithlife / SBLGNT Official Critical Apparatus，依 <strong>CC BY 4.0</strong> 授權使用。</li>
@@ -1022,10 +1087,11 @@ def main():
     as_index = load_abbott_smith(VENDOR / "abbott-smith.xml")
     print(f"  -> {len(as_index['exact']):,} exact / {len(as_index['norm']):,} normalized headwords.")
 
-    print("Loading Textus Receptus (NT) & WLC Hebrew (OT)...")
+    print("Loading Textus Receptus (NT), WLC Hebrew (OT) & SSEB Easy Wenli...")
     tr_index = load_tr_index()
     wlc_all = load_wlc_all()
-    print(f"  -> TR: {len(tr_index):,} verses | WLC: {len(wlc_all):,} verses.")
+    sseb_all = load_sseb_all()
+    print(f"  -> TR: {len(tr_index):,} verses | WLC: {len(wlc_all):,} verses | SSEB: {len(sseb_all):,} verses.")
 
     print("Loading full LXX Rahlfs 1935 corpus (623,693 words)...")
     lxx_all, esth_adds = load_lxx_all()
@@ -1035,7 +1101,7 @@ def main():
     ot_results = []
     dc_results = []
     for b in OT_DC_BOOKS:
-        st = build_ot_dc_book(b, zh_index, as_index, lxx_all, esth_adds, wlc_all)
+        st = build_ot_dc_book(b, zh_index, as_index, lxx_all, esth_adds, wlc_all, sseb_all)
         if b[7] == "OT":
             ot_results.append((b, st))
         else:
@@ -1045,7 +1111,7 @@ def main():
     print("Building 27 New Testament books...")
     nt_results = []
     for b in NT_BOOKS:
-        st = build_nt_book(b, zh_index, as_index, tr_index)
+        st = build_nt_book(b, zh_index, as_index, tr_index, sseb_all)
         nt_results.append((b, st))
     print(f"  -> Built {sum(r['chapters'] for _, r in nt_results)} NT chapters.")
 

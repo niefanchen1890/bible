@@ -47,10 +47,35 @@
     btn.addEventListener("click", () => setMode(btn.dataset.mode));
   });
 
+  const ssebToggle = document.getElementById("sseb-toggle");
+
+  function setSsebVisible(show) {
+    if (!content) return;
+    content.classList.toggle("hide-sseb", !show);
+    if (ssebToggle) {
+      ssebToggle.classList.toggle("active", show);
+      ssebToggle.setAttribute("aria-pressed", String(show));
+    }
+    try {
+      localStorage.setItem("bible-reader-sseb", show ? "1" : "0");
+    } catch (_) {}
+  }
+
+  if (ssebToggle) {
+    ssebToggle.addEventListener("click", () => {
+      const currentlyHidden = content && content.classList.contains("hide-sseb");
+      setSsebVisible(Boolean(currentlyHidden));
+    });
+  }
+
   try {
     const saved = localStorage.getItem("bible-reader-mode");
     if (saved && MODES.includes(saved)) {
       setMode(saved);
+    }
+    const savedSseb = localStorage.getItem("bible-reader-sseb");
+    if (savedSseb === "0") {
+      setSsebVisible(false);
     }
   } catch (_) {}
 
