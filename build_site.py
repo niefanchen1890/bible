@@ -1052,6 +1052,7 @@ def build_about(ot_results: list, dc_results: list, nt_results: list):
     <li><strong>舊約與次經希臘文</strong>：<em>Septuaginta</em>（Alfred Rahlfs 1935），屬<strong>公有領域（Public Domain）</strong>；詞形解析採用 CCAT / James Tauber 開放語料。</li>
     <li><strong>舊約希伯來文對照</strong>：Westminster Leningrad Codex（WLC），屬<strong>公有領域（Public Domain）</strong>。</li>
     <li><strong>希臘文辭典</strong>：G. Abbott-Smith, <em>A Manual Greek Lexicon of the New Testament</em>（1922），屬<strong>公有領域（Public Domain）</strong>；舊約與次經獨有詞自動回退至 LXX Rahlfs 開放詞表。</li>
+    <li><strong>校勘與詞彙權威參考</strong>：STEP Bible 資料集（<em>STEPBible-Data</em>，劍橋丁道爾研究院發起／<a href="https://www.STEPBible.org" target="_blank" rel="noopener">www.STEPBible.org</a> 維護，採用 TAGNT、TAHOT、TBESG、TBESH、TFLSJ），依 <strong>CC BY 4.0</strong> 授權用於研讀筆記之跨版本校勘與詞彙查核。</li>
   </ul>
 </section>
 
