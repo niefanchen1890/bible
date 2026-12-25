@@ -1,7 +1,7 @@
 {
-  "total_files": 85,
-  "passed": 62,
-  "warnings": 23,
+  "total_files": 90,
+  "passed": 66,
+  "warnings": 24,
   "errors": 0,
   "chapters": {
     "exodus-1": {
@@ -14,6 +14,15 @@
       "warnings": [
         "第 1 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：Ἔξοδος"
       ]
+    },
+    "exodus-10": {
+      "book_zh": "出埃及記",
+      "chapter": 10,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "exodus-2": {
       "book_zh": "出埃及記",
@@ -70,6 +79,26 @@
       "status": "passed",
       "errors": [],
       "warnings": []
+    },
+    "exodus-8": {
+      "book_zh": "出埃及記",
+      "chapter": 8,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-9": {
+      "book_zh": "出埃及記",
+      "chapter": 9,
+      "verses": 7,
+      "notes": 7,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 16 節第 1 條（異文）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：ἐξήγειρά"
+      ]
     },
     "genesis-1": {
       "book_zh": "創世記",
@@ -751,6 +780,24 @@
       "chapter": 26,
       "verses": 12,
       "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-27": {
+      "book_zh": "馬太福音",
+      "chapter": 27,
+      "verses": 12,
+      "notes": 12,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "matthew-28": {
+      "book_zh": "馬太福音",
+      "chapter": 28,
+      "verses": 8,
+      "notes": 8,
       "status": "passed",
       "errors": [],
       "warnings": []
