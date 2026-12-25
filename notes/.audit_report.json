@@ -1,7 +1,7 @@
 {
-  "total_files": 135,
-  "passed": 99,
-  "warnings": 36,
+  "total_files": 150,
+  "passed": 109,
+  "warnings": 41,
   "errors": 0,
   "chapters": {
     "exodus-1": {
@@ -301,11 +301,38 @@
       "errors": [],
       "warnings": []
     },
+    "exodus-38": {
+      "book_zh": "出埃及記",
+      "chapter": 38,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-39": {
+      "book_zh": "出埃及記",
+      "chapter": 39,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "exodus-4": {
       "book_zh": "出埃及記",
       "chapter": 4,
       "verses": 9,
       "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "exodus-40": {
+      "book_zh": "出埃及記",
+      "chapter": 40,
+      "verses": 7,
+      "notes": 7,
       "status": "passed",
       "errors": [],
       "warnings": []
@@ -868,6 +895,64 @@
       "errors": [],
       "warnings": []
     },
+    "leviticus-1": {
+      "book_zh": "利未記",
+      "chapter": 1,
+      "verses": 10,
+      "notes": 13,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 1 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：Λευιτικόν"
+      ]
+    },
+    "leviticus-2": {
+      "book_zh": "利未記",
+      "chapter": 2,
+      "verses": 7,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-3": {
+      "book_zh": "利未記",
+      "chapter": 3,
+      "verses": 7,
+      "notes": 8,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 1 節第 1 條（別譯）：希伯來文詞彙未見於本章 WLC（可能為詞根或異文讀法，請覆核）：שָׁלוֹם"
+      ]
+    },
+    "leviticus-4": {
+      "book_zh": "利未記",
+      "chapter": 4,
+      "verses": 8,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-5": {
+      "book_zh": "利未記",
+      "chapter": 5,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-6": {
+      "book_zh": "利未記",
+      "chapter": 6,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "luke-1": {
       "book_zh": "路加福音",
       "chapter": 1,
@@ -885,6 +970,68 @@
       "status": "passed",
       "errors": [],
       "warnings": []
+    },
+    "luke-3": {
+      "book_zh": "路加福音",
+      "chapter": 3,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-4": {
+      "book_zh": "路加福音",
+      "chapter": 4,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-5": {
+      "book_zh": "路加福音",
+      "chapter": 5,
+      "verses": 13,
+      "notes": 14,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 1 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：θάλασσα",
+        "第 10 節第 1 條（別譯）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：ζωή, ἀγρεύω"
+      ]
+    },
+    "luke-6": {
+      "book_zh": "路加福音",
+      "chapter": 6,
+      "verses": 15,
+      "notes": 17,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 36 節第 1 條（別譯）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：τέλειοι"
+      ]
+    },
+    "luke-7": {
+      "book_zh": "路加福音",
+      "chapter": 7,
+      "verses": 16,
+      "notes": 17,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-8": {
+      "book_zh": "路加福音",
+      "chapter": 8,
+      "verses": 16,
+      "notes": 16,
+      "status": "warning",
+      "errors": [],
+      "warnings": [
+        "第 15 節第 1 條（別譯）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：κἀγαθός",
+        "第 26 節第 1 條（異文）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：Γεργεσηνῶν"
+      ]
     },
     "mark-1": {
       "book_zh": "馬可福音",
