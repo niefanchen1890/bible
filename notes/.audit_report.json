@@ -1,6 +1,6 @@
 {
-  "total_files": 150,
-  "passed": 109,
+  "total_files": 165,
+  "passed": 124,
   "warnings": 41,
   "errors": 0,
   "chapters": {
@@ -906,6 +906,51 @@
         "第 1 節第 1 條（背景）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：Λευιτικόν"
       ]
     },
+    "leviticus-10": {
+      "book_zh": "利未記",
+      "chapter": 10,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-11": {
+      "book_zh": "利未記",
+      "chapter": 11,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-12": {
+      "book_zh": "利未記",
+      "chapter": 12,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-13": {
+      "book_zh": "利未記",
+      "chapter": 13,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-14": {
+      "book_zh": "利未記",
+      "chapter": 14,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "leviticus-2": {
       "book_zh": "利未記",
       "chapter": 2,
@@ -953,9 +998,90 @@
       "errors": [],
       "warnings": []
     },
+    "leviticus-7": {
+      "book_zh": "利未記",
+      "chapter": 7,
+      "verses": 8,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-8": {
+      "book_zh": "利未記",
+      "chapter": 8,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-9": {
+      "book_zh": "利未記",
+      "chapter": 9,
+      "verses": 7,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "luke-1": {
       "book_zh": "路加福音",
       "chapter": 1,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-10": {
+      "book_zh": "路加福音",
+      "chapter": 10,
+      "verses": 15,
+      "notes": 15,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-11": {
+      "book_zh": "路加福音",
+      "chapter": 11,
+      "verses": 13,
+      "notes": 13,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-12": {
+      "book_zh": "路加福音",
+      "chapter": 12,
+      "verses": 13,
+      "notes": 13,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-13": {
+      "book_zh": "路加福音",
+      "chapter": 13,
+      "verses": 13,
+      "notes": 13,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-14": {
+      "book_zh": "路加福音",
+      "chapter": 14,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-15": {
+      "book_zh": "路加福音",
+      "chapter": 15,
       "verses": 11,
       "notes": 11,
       "status": "passed",
@@ -1032,6 +1158,15 @@
         "第 15 節第 1 條（別譯）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：κἀγαθός",
         "第 26 節第 1 條（異文）：希臘文詞彙未見於本章底檔（可能為跨卷引文或詞源，請覆核）：Γεργεσηνῶν"
       ]
+    },
+    "luke-9": {
+      "book_zh": "路加福音",
+      "chapter": 9,
+      "verses": 14,
+      "notes": 14,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
     },
     "mark-1": {
       "book_zh": "馬可福音",
