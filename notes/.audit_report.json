@@ -1,6 +1,6 @@
 {
-  "total_files": 175,
-  "passed": 134,
+  "total_files": 180,
+  "passed": 139,
   "warnings": 41,
   "errors": 0,
   "chapters": {
@@ -1014,6 +1014,33 @@
       "errors": [],
       "warnings": []
     },
+    "leviticus-21": {
+      "book_zh": "利未記",
+      "chapter": 21,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-22": {
+      "book_zh": "利未記",
+      "chapter": 22,
+      "verses": 5,
+      "notes": 5,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-23": {
+      "book_zh": "利未記",
+      "chapter": 23,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "leviticus-3": {
       "book_zh": "利未記",
       "chapter": 3,
@@ -1183,6 +1210,24 @@
       "chapter": 2,
       "verses": 10,
       "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-20": {
+      "book_zh": "路加福音",
+      "chapter": 20,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-21": {
+      "book_zh": "路加福音",
+      "chapter": 21,
+      "verses": 11,
+      "notes": 11,
       "status": "passed",
       "errors": [],
       "warnings": []
