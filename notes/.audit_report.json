@@ -1,6 +1,6 @@
 {
-  "total_files": 180,
-  "passed": 139,
+  "total_files": 185,
+  "passed": 144,
   "warnings": 41,
   "errors": 0,
   "chapters": {
@@ -1041,6 +1041,24 @@
       "errors": [],
       "warnings": []
     },
+    "leviticus-24": {
+      "book_zh": "利未記",
+      "chapter": 24,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-25": {
+      "book_zh": "利未記",
+      "chapter": 25,
+      "verses": 7,
+      "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "leviticus-3": {
       "book_zh": "利未記",
       "chapter": 3,
@@ -1226,6 +1244,33 @@
     "luke-21": {
       "book_zh": "路加福音",
       "chapter": 21,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-22": {
+      "book_zh": "路加福音",
+      "chapter": 22,
+      "verses": 11,
+      "notes": 11,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-23": {
+      "book_zh": "路加福音",
+      "chapter": 23,
+      "verses": 10,
+      "notes": 10,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "luke-24": {
+      "book_zh": "路加福音",
+      "chapter": 24,
       "verses": 11,
       "notes": 11,
       "status": "passed",
