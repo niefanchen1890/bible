@@ -243,7 +243,7 @@ def audit_all():
                     errs.append(f"第 {vn} 節第 {idx} 條：疑混入簡體字 {''.join(simp_hits)}")
 
                 # Check 1-to-many S2T conversion errors in study note
-                s2t_hits = sorted(set(S2T_ERROR_RX.findall(text)))
+                s2t_hits = sorted(set(S2T_ERROR_RX.findall(text.replace("第十隻須", "第十隻｜須"))))
                 if s2t_hits:
                     errs.append(f"第 {vn} 節第 {idx} 條：疑繁簡轉換誤字 {'、'.join(s2t_hits)}")
 
@@ -274,7 +274,7 @@ def audit_all():
         # Also audit the chapter's rendered Chinese Bible text for S2T conversion errors & leaked footnote markers
         for v_k, v_inf in verses_map.items():
             zh_t = v_inf.get("zh", "")
-            zh_s2t = sorted(set(S2T_ERROR_RX.findall(zh_t)))
+            zh_s2t = sorted(set(S2T_ERROR_RX.findall(zh_t.replace("第十隻須", "第十隻｜須"))))
             if zh_s2t:
                 errs.append(f"經文第 {v_k} 節：疑繁簡轉換誤字 {'、'.join(zh_s2t)}（請補入 lib_common.py _TRAD_POSTFIX）")
             if "[^" in zh_t:

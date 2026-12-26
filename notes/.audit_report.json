@@ -1,6 +1,6 @@
 {
-  "total_files": 185,
-  "passed": 144,
+  "total_files": 190,
+  "passed": 149,
   "warnings": 41,
   "errors": 0,
   "chapters": {
@@ -895,6 +895,33 @@
       "errors": [],
       "warnings": []
     },
+    "john-2": {
+      "book_zh": "約翰福音",
+      "chapter": 2,
+      "verses": 8,
+      "notes": 8,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "john-3": {
+      "book_zh": "約翰福音",
+      "chapter": 3,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "john-4": {
+      "book_zh": "約翰福音",
+      "chapter": 4,
+      "verses": 9,
+      "notes": 9,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
     "leviticus-1": {
       "book_zh": "利未記",
       "chapter": 1,
@@ -1055,6 +1082,24 @@
       "chapter": 25,
       "verses": 7,
       "notes": 7,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-26": {
+      "book_zh": "利未記",
+      "chapter": 26,
+      "verses": 6,
+      "notes": 6,
+      "status": "passed",
+      "errors": [],
+      "warnings": []
+    },
+    "leviticus-27": {
+      "book_zh": "利未記",
+      "chapter": 27,
+      "verses": 6,
+      "notes": 6,
       "status": "passed",
       "errors": [],
       "warnings": []
